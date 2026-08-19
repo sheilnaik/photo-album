@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "photo-album-curator"
+version = "0.1.0"
+description = "A local-first vacation photo curator powered by GPT-5.6"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Sheil Naik" }]
+dependencies = [
+  "fastapi>=0.115,<1",
+  "imagehash>=4.3,<5",
+  "jinja2>=3.1,<4",
+  "numpy>=2.0,<3",
+  "openai>=1.99,<3",
+  "pillow>=11,<13",
+  "pillow-heif>=1.1,<2",
+  "pydantic>=2.10,<3",
+  "python-dotenv>=1.0,<2",
+  "uvicorn>=0.34,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.28,<1",
+  "pytest>=8.3,<10",
+  "pytest-cov>=6,<8",
+  "ruff>=0.11,<1",
+]
+
+[project.scripts]
+photo-album = "photo_album.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/photo_album"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/photo_album/templates" = "photo_album/templates"
+"src/photo_album/static" = "photo_album/static"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+

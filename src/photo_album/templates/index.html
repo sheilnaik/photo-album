@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Photo Album Curator</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body data-ai-configured="{{ 'true' if ai_configured else 'false' }}">
+    <div class="paper-noise" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Photo Album Curator home">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span>Photo Album Curator</span>
+      </a>
+      <span class="privacy-pill"><span class="status-dot"></span> Runs on this Mac</span>
+    </header>
+
+    <main>
+      <section id="setup-view" class="setup-layout">
+        <div class="intro">
+          <p class="eyebrow">From camera roll to keepsake</p>
+          <h1>Keep the moments.<br><em>Lose the repeats.</em></h1>
+          <p class="lede">Point to a vacation folder and get a balanced, upload-ready shortlist—without sorting through every burst, blurry frame, or accidental photo yourself.</p>
+
+          <div class="promise-grid" aria-label="How it works">
+            <div><span>01</span><strong>Reads the trip</strong><p>Uses time, location, and visual clues to find each event.</p></div>
+            <div><span>02</span><strong>Finds the keepers</strong><p>Balances family, scenery, quality, and story coverage.</p></div>
+            <div><span>03</span><strong>Exports a clean set</strong><p>Copies the winners into an album-service-ready folder.</p></div>
+          </div>
+        </div>
+
+        <form id="curator-form" class="curator-card">
+          <div class="card-heading">
+            <span class="mini-stack" aria-hidden="true"></span>
+            <div><p class="kicker">New album shortlist</p><h2>Choose your trip</h2></div>
+          </div>
+
+          <label for="folder">Vacation photo folder</label>
+          <div class="folder-row">
+            <input id="folder" name="folder" type="text" placeholder="/Users/you/Pictures/Colorado 2026" autocomplete="off" required>
+            <button id="browse-button" class="secondary-button" type="button">Browse</button>
+          </div>
+          <p class="field-hint">HEIC and JPEG are supported. Originals are never changed.</p>
+
+          <label for="target">How many photos should the shortlist contain?</label>
+          <div class="target-control">
+            <input id="target" name="target" type="range" min="20" max="200" step="5" value="90">
+            <output id="target-output" for="target">90</output>
+          </div>
+          <div class="range-labels"><span>Compact</span><span>Standard</span><span>Generous</span></div>
+
+          <label class="toggle-row" for="use-ai">
+            <span><strong>Use GPT‑5.6 visual selection</strong><small id="ai-note">Luna screens; Terra compares finalists. Resized previews are sent to OpenAI.</small></span>
+            <input id="use-ai" type="checkbox" checked>
+            <span class="toggle" aria-hidden="true"></span>
+          </label>
+
+          <button class="primary-button" type="submit">
+            <span>Build my shortlist</span><span aria-hidden="true">→</span>
+          </button>
+          <p id="form-error" class="error-message" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="progress-view" class="progress-view hidden" aria-live="polite">
+        <div class="progress-art" aria-hidden="true">
+          <div class="photo photo-one"></div><div class="photo photo-two"></div><div class="photo photo-three"></div>
+          <div class="scanner"></div>
+        </div>
+        <p class="eyebrow">Curating your trip</p>
+        <h1 id="progress-message">Reading your photo timeline…</h1>
+        <div class="progress-track"><span id="progress-bar"></span></div>
+        <div class="progress-meta"><span id="progress-stage">Getting started</span><strong id="progress-number">0%</strong></div>
+        <p class="quiet">You can leave this tab open while the app works. Your originals stay exactly where they are.</p>
+      </section>
+
+      <section id="results-view" class="results-view hidden">
+        <div class="results-heading">
+          <div><p class="eyebrow">Shortlist complete</p><h1>Your trip, without the clutter.</h1><p id="results-subtitle" class="lede"></p></div>
+          <button id="export-button" class="primary-button" type="button"><span>Export upload folder</span><span aria-hidden="true">↗</span></button>
+        </div>
+
+        <div id="warning-box" class="warning-box hidden"></div>
+        <div id="stats" class="stats" aria-label="Selection summary"></div>
+
+        <div class="story-bar">
+          <div><p class="kicker">Trip coverage</p><h2>Every chapter has a place</h2></div>
+          <div id="event-chips" class="event-chips"></div>
+        </div>
+
+        <div class="gallery-heading"><div><p class="kicker">Selected photographs</p><h2>The keepers</h2></div><span id="gallery-count"></span></div>
+        <div id="gallery" class="gallery"></div>
+        <div id="export-result" class="export-result hidden" role="status"></div>
+      </section>
+    </main>
+
+    <footer><span>Local-first by design</span><span>Nothing is deleted or overwritten</span></footer>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
