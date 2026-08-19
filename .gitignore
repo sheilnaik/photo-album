@@ -1,0 +1,18 @@
+.DS_Store
+.env
+.idea/
+.pytest_cache/
+.ruff_cache/
+.venv/
+__pycache__/
+*.egg-info/
+*.py[cod]
+build/
+dist/
+htmlcov/
+.coverage
+
+# Local app data and generated albums
+.photo-album/
+*- Album Selection/
+
